@@ -304,7 +304,7 @@ table.plan{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
     <p class="lede2">Every Term 4 test, exam, hand-in and project, by school week</p>
     <div class="subj" id="subj"></div>
     <h2 class="sec-h">Study time, week by week</h2>
-    <p class="lede2">Mon · Thu · Sat · Sun 1 hr — Tue 30 min IXL skills are done at a SmartScore of 60+.</p>
+    <p class="lede2">Term: Mon · Thu · Sat · Sun 1 hr, Tue 30 min. Holidays from Wed 16 Dec: 1 hr every day, no study 25 Dec – 8 Jan (away). IXL skills are done at a SmartScore of 60+.</p>
     <div class="tbl-wrap"><table class="plan"><thead><tr><th>Week</th><th>Dates</th><th>At school</th><th>Study time</th><th>Min</th></tr></thead><tbody id="planBody"></tbody></table></div>
     <div class="flag" id="noFit" hidden style="background:var(--late-soft);color:var(--late)"></div>
   </div>
@@ -517,7 +517,9 @@ table.plan{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
     {k:"Summer",start:"2026-12-18",end:"2027-01-31"}
   ];
   var CAP=[60,30,0,60,0,60,60]; /* Mon..Sun minutes */
-  var TUTOR_SLOT=30, PLAN_END="2026-12-20", TUTOR_DAY=3; /* Thu */
+  var HOLS_FROM="2026-12-16", AWAY_FROM="2026-12-25", AWAY_TO="2027-01-08"; /* holidays: 1 hr every day; away = no study */
+  function capFor(d){if(d>=AWAY_FROM&&d<=AWAY_TO)return 0;if(d>=HOLS_FROM)return 60;return CAP[wd(d)];}
+  var TUTOR_SLOT=30, PLAN_END="2027-01-31", TUTOR_DAY=3; /* Thu */
   function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d);}
   function mondayOf(s){var d=parse(s);var w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return iso(d);}
   function wd(s){return (parse(s).getDay()+6)%7;}
@@ -541,14 +543,14 @@ table.plan{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
     var today=(wd(now)>=5)?addDays(mondayOf(now),7):now;
     var histStart=addDays(mondayOf(now),-28);
     var days={},order=[];
-    for(var d=histStart;d<=PLAN_END;d=addDays(d,1)){days[d]={d:d,cap:CAP[wd(d)],open:d>=today,used:0,ses:[]};order.push(d);}
+    for(var d=histStart;d<=PLAN_END;d=addDays(d,1)){days[d]={d:d,cap:capFor(d),open:d>=today,used:0,ses:[]};order.push(d);}
     var fwd={};
     function put(day,x){days[day].ses.push(x);days[day].used+=x.m;x.day=day;if(x.it&&!x.fin&&!x.roll)fwd[x.it.id]=day;}
     /* 1. homework: earliest day with room, before it's due, no more than a week ahead */
     var hw=src.filter(function(i){return !i.done&&!isIXL(i)&&i.type!=="test"}).map(function(i){return {it:i,kind:kind(i),m:mins(i),due:i.due}});
     /* tutor placeholder: each Thursday from next week on, unless real tutor work already due the following Wed */
     order.forEach(function(d){
-      if(wd(d)!==TUTOR_DAY||d<=addDays(today,6))return;
+      if(wd(d)!==TUTOR_DAY||d<=addDays(today,6)||capFor(d)===0||capFor(addDays(d,6))===0)return;
       var nextWed=addDays(d,6);
       if(src.some(function(i){return kind(i)==="tutor"&&i.due===nextWed}))return;
       hw.push({slot:true,kind:"tutor",m:TUTOR_SLOT,title:"Tutor homework",note:"set at Wednesday's session — photo it in",due:nextWed,from:d});
