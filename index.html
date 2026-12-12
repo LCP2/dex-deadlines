@@ -539,8 +539,8 @@ table.plan{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
   function buildPlan(){
     var src=items.length?items:[];
     var now=todayISO();
-    /* new work is placed from today (or the coming Monday at weekends); the view still shows two weeks back */
-    var today=(wd(now)>=5)?addDays(mondayOf(now),7):now;
+    /* new work is placed from today, weekends included; the view still shows four weeks back */
+    var today=now;
     var histStart=addDays(mondayOf(now),-28);
     var days={},order=[];
     for(var d=histStart;d<=PLAN_END;d=addDays(d,1)){days[d]={d:d,cap:capFor(d),open:d>=today,used:0,ses:[]};order.push(d);}
