@@ -304,7 +304,7 @@ table.plan{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
     <p class="lede2">Every Term 4 test, exam, hand-in and project, by school week</p>
     <div class="subj" id="subj"></div>
     <h2 class="sec-h">Study time, week by week</h2>
-    <p class="lede2">Term: Mon · Thu · Sat · Sun 1 hr, Tue 30 min. Holidays from Wed 16 Dec: 1 hr every day, no study 25 Dec – 8 Jan (away). IXL skills are done at a SmartScore of 60+.</p>
+    <p class="lede2">Term: Mon · Thu · Sat · Sun 1 hr, Tue 30 min. Holidays from Wed 16 Dec: 1 hr every day, no study 24 Dec – 8 Jan (Christmas Eve, then away). IXL skills are done at a SmartScore of 60+.</p>
     <div class="tbl-wrap"><table class="plan"><thead><tr><th>Week</th><th>Dates</th><th>At school</th><th>Study time</th><th>Min</th></tr></thead><tbody id="planBody"></tbody></table></div>
     <div class="flag" id="noFit" hidden style="background:var(--late-soft);color:var(--late)"></div>
   </div>
@@ -517,7 +517,7 @@ table.plan{border-collapse:collapse;width:100%;min-width:660px;font-size:13px}
     {k:"Summer",start:"2026-12-18",end:"2027-01-31"}
   ];
   var CAP=[60,30,0,60,0,60,60]; /* Mon..Sun minutes */
-  var HOLS_FROM="2026-12-16", AWAY_FROM="2026-12-25", AWAY_TO="2027-01-08"; /* holidays: 1 hr every day; away = no study */
+  var HOLS_FROM="2026-12-16", AWAY_FROM="2026-12-24", AWAY_TO="2027-01-08"; /* holidays: 1 hr every day; away = no study */
   function capFor(d){if(d>=AWAY_FROM&&d<=AWAY_TO)return 0;if(d>=HOLS_FROM)return 60;return CAP[wd(d)];}
   var TUTOR_SLOT=30, PLAN_END="2027-01-31", TUTOR_DAY=3; /* Thu */
   function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d);}
